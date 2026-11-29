@@ -240,6 +240,7 @@ input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:8px 
 .tip p{margin:0 0 10px;font-size:14px}.tipbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tipbtns a{min-height:40px;min-width:64px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
 .tipnote{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
+.xsell{width:100%;margin:10px 0 0;font-size:14px;text-align:center}.xsell a{color:var(--pinkink)}
 .tipbtns a:hover,.tipbtns a:focus-visible{border-color:var(--pink);color:var(--pinkink);outline:none}
 .msg{font-size:14px;color:var(--pinkink);margin:0;min-height:1em}
 .scroll{overflow-x:auto}
@@ -304,6 +305,7 @@ footer{background:var(--cloth2);color:#cdd3f5;font-size:14px;padding:28px 0}foot
     <p class="msg" id="msg" role="status"></p>
     <div class="out" id="out"></div>
     <div class="tip" id="tip" hidden><p>Glad it worked! The converter is free and always will be, and tips are optional. If it saved your fics, you can leave one.</p><div class="tipbtns" id="tipbtns"></div><small class="tipnote">Tax included. You may be charged in your local currency.</small></div>
+    <p class="xsell" id="xsell" hidden>Making your AO3 Wrapped this year? <a href="https://ficwrapped.yansquared.com/" target="_blank" rel="noopener">FicWrapped</a> builds it from your own AO3 History, free and with no password. Same maker.</p>
     <p class="note">EPUB 3 with an EPUB 2 table of contents, so older readers work too.</p>
   </div>
 </section>
@@ -649,6 +651,8 @@ async function make() {
         offer(fname(w.title, w.author), CORE.buildEpub({ title: w.title, author: w.author, lang: w.lang, cover, sections: [{ title: w.title, children: CORE.sectionsFor(fresh(w), w.title, w.author, opt, ser, d) }] }, ser, d));
       }
     }
+    // Wrapped season (mid-November to January): point AO3 readers who just converted a fic to FicWrapped. Not for the example story.
+    { const n = new Date(), m = n.getMonth(); if (!st.sample && (m === 0 || m === 11 || (m === 10 && n.getDate() >= 15))) $("xsell").hidden = false; }
     if (TIP_URL) { $("tip").hidden = false; if (window.Found && Found.step) Found.step("wall", st.sample ? "sample" : "tip"); }
     $("msg").textContent = st.works.length > 1 && !st.merged ? `${st.works.length} EPUBs ready.` : "Your EPUB is ready.";
   } catch (e) { $("msg").textContent = "Something in this file couldn't be converted: " + (e && e.message || e); }
