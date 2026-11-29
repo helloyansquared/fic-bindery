@@ -67,6 +67,15 @@
     });
     setTimeout(function () { document.body.appendChild(box); }, 900);
   }
-  window.Found = { land: land, ask: ask };
+  // Tip funnel, once per tab session per step and detail: "wall" when the tip box appears, "buy" with the button
+  // that was clicked (3, 5, 10, other, footer). Stored as t = "s:<step>". Never the amount paid or who paid.
+  function step(name, detail) {
+    name = String(name || "").toLowerCase(); detail = String(detail || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
+    if (!/^[a-z]{2,12}$/.test(name)) return;
+    var k = "found-s:" + name + ":" + detail;
+    if (ss(k)) return; ss(k, "1");
+    send({ t: "s:" + name, src: ss("found-src") || "", path: location.pathname.slice(0, 80), q: detail });
+  }
+  window.Found = { land: land, ask: ask, step: step };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", land); else land();
 })();
