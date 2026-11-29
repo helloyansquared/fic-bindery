@@ -2,7 +2,7 @@
 // "how did you find us?" answer). No IPs, cookies or IDs are stored. Rows go to the D1 database
 // bound as DB (table hits, kept 180 days) and to the Analytics Engine dataset bound as HITS.
 const TYPES = new Set(["land", "ask", "askq"]);
-const STEPS = new Set(["s:wall", "s:buy"]);   // tip box shown, tip button clicked (detail: 3, 5, 10, other, footer)
+const STEPS = new Set(["s:wall", "s:buy", "s:want"]);   // tip box shown, tip button clicked (detail: 3, 5, 10, other, footer), print-PDF poll (print-yes / print-no)
 const ANSWERS = new Set(["ChatGPT", "Google", "Another AI", "Reddit", "Tumblr", "A friend", "Other", "dismissed", ""]);
 const KEEP_DAYS = 180;
 

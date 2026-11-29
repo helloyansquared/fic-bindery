@@ -98,7 +98,7 @@
      "name": "Is my file uploaded anywhere?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. The converter is plain JavaScript running on this page. Your HTML file is read in your browser and the EPUB is assembled there, so it never touches a server. No ads, cookies or third-party trackers; the site only counts anonymously which website sent each visit (for example Google or Tumblr), whether the tip box appeared and which tip button was clicked, plus the page and your country, never your files or anything about a payment. Those counts, and the optional “how did you find us” answer, are kept for 180 days in a Cloudflare database, with no IP address or ID (the IP address is used only briefly, in memory, to stop spam)."
+      "text": "No. The converter is plain JavaScript running on this page. Your HTML file is read in your browser and the EPUB is assembled there, so it never touches a server. No ads, cookies or third-party trackers; the site only counts anonymously which website sent each visit (for example Google or Tumblr), whether the tip box appeared and which tip button was clicked, your yes or no if you answer the one-tap print question, plus the page and your country, never your files or anything about a payment. Those counts, and the optional “how did you find us” answer, are kept for 180 days in a Cloudflare database, with no IP address or ID (the IP address is used only briefly, in memory, to stop spam)."
      }
     },
     {
@@ -241,6 +241,7 @@ input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:8px 
 .tipbtns a{min-height:40px;min-width:64px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
 .tipnote{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
 .xsell{width:100%;margin:10px 0 0;font-size:14px;text-align:center}.xsell a{color:var(--pinkink)}
+.poll{width:100%;margin:10px 0 0;font-size:14px;text-align:center}.poll button{margin:4px 3px 0;border:1.5px solid currentColor;background:none;color:inherit;border-radius:99px;padding:3px 11px;cursor:pointer;font:inherit}
 .tipbtns a:hover,.tipbtns a:focus-visible{border-color:var(--pink);color:var(--pinkink);outline:none}
 .msg{font-size:14px;color:var(--pinkink);margin:0;min-height:1em}
 .scroll{overflow-x:auto}
@@ -306,6 +307,7 @@ footer{background:var(--cloth2);color:#cdd3f5;font-size:14px;padding:28px 0}foot
     <div class="out" id="out"></div>
     <div class="tip" id="tip" hidden><p>Glad it worked! The converter is free and always will be, and tips are optional. If it saved your fics, you can leave one.</p><div class="tipbtns" id="tipbtns"></div><small class="tipnote">Tax included. You may be charged in your local currency.</small></div>
     <p class="xsell" id="xsell" hidden>Making your AO3 Wrapped this year? <a href="https://ficwrapped.yansquared.com/" target="_blank" rel="noopener">FicWrapped</a> builds it from your own AO3 History, free and with no password. Same maker.</p>
+    <p class="poll" id="poll" hidden>Quick question: would you want a print-ready PDF of this fic, to print and bind as a real book? <span><button type="button" data-want="print-yes">Yes, I'd use that</button><button type="button" data-want="print-no">No thanks</button></span></p>
     <p class="note">EPUB 3 with an EPUB 2 table of contents, so older readers work too.</p>
   </div>
 </section>
@@ -357,7 +359,7 @@ footer{background:var(--cloth2);color:#cdd3f5;font-size:14px;padding:28px 0}foot
   <p class="updated">Last updated 29 November 2026</p>
   <details open id="html-only"><summary>Why is AO3 only letting me download HTML?</summary><p>Because AO3 has temporarily limited downloads to HTML while it restores features after its October–November 2026 outage. AO3 came back on November 15 after 17 days offline, and as of 29 November 2026 AO3's latest status update (19 November) still says downloads in formats other than HTML remain disabled. See <a href="/ao3-epub-download-not-working/">what changed and the dated timeline</a>. The HTML file is perfectly good input: this page turns it into the EPUB you'd normally get.</p></details>
   <details><summary>How do I send an AO3 fic to my Kindle?</summary><p>Convert the AO3 HTML to EPUB here, then send the EPUB with Amazon's Send to Kindle: on the web at amazon.com/sendtokindle, from the Kindle app, or by email. Amazon converts it for your Kindle. See the step-by-step <a href="/ao3-to-kindle/">AO3 to Kindle guide</a>.</p></details>
-  <details><summary>Is my file uploaded anywhere?</summary><p>No. The converter is plain JavaScript running on this page. Your HTML file is read in your browser and the EPUB is assembled there, so it never touches a server. No ads, cookies or third-party trackers; the site only counts anonymously which website sent each visit (for example Google or Tumblr), whether the tip box appeared and which tip button was clicked, plus the page and your country, never your files or anything about a payment. Those counts, and the optional “how did you find us” answer, are kept for 180 days in a Cloudflare database, with no IP address or ID (the IP address is used only briefly, in memory, to stop spam).</p></details>
+  <details><summary>Is my file uploaded anywhere?</summary><p>No. The converter is plain JavaScript running on this page. Your HTML file is read in your browser and the EPUB is assembled there, so it never touches a server. No ads, cookies or third-party trackers; the site only counts anonymously which website sent each visit (for example Google or Tumblr), whether the tip box appeared and which tip button was clicked, your yes or no if you answer the one-tap print question, plus the page and your country, never your files or anything about a payment. Those counts, and the optional “how did you find us” answer, are kept for 180 days in a Cloudflare database, with no IP address or ID (the IP address is used only briefly, in memory, to stop spam).</p></details>
   <details><summary>Can I convert HTML to EPUB online without uploading the file?</summary><p>Yes. FicToEpub works online in your browser but processes the file locally, so the HTML never leaves your device. Most other online converters upload your file to their server first.</p></details>
   <details><summary>Can I read AO3 fics offline?</summary><p>Yes. Download the work from AO3 (as of 29 November 2026 AO3 only offers HTML) and the file opens offline in any browser. For a proper book with chapters, page turns and a saved reading position, convert it to EPUB here and open it in Apple Books, Google Play Books, Kobo or KOReader, or send it to your Kindle. Downloaded files don't update, so download again when the author posts new chapters.</p></details>
   <details><summary>Who is FicToEpub for, and when should I use something else?</summary><p>FicToEpub is for readers who downloaded an AO3 work as HTML and want an EPUB for an e-reader or reading app, especially on a phone or tablet where installing software isn't an option. Use Calibre instead if you already manage your library with it on a computer. Use a fic downloader if you want to fetch works by link, which FicToEpub never does. And once AO3 brings back its own EPUB and AZW3 downloads, those need no conversion at all.</p></details>
@@ -567,6 +569,7 @@ if (TIP_URL) {
   $("tiplink").href = tipHref(""); $("tipfoot").hidden = false;
   $("tiplink").addEventListener("click", () => { if (window.Found && Found.step) Found.step("buy", "footer"); });
 }
+$("poll").addEventListener("click", e => { const b = e.target.closest("button[data-want]"); if (!b) return; if (window.Found && Found.step) Found.step("want", b.dataset.want); try { localStorage.setItem("poll-print", "1"); } catch (x) {} $("poll").textContent = "Thanks, noted!"; });
 const parser = new DOMParser(), ser = new XMLSerializer();
 const COLORS = ["#2537b0", "#b0254f", "#1f6b5c", "#3b2f63", "#c25a1b", "#222833"];
 const st = { works: [], sel: 0, merged: false, book: { title: "", author: "", lang: "en", color: COLORS[0] }, sample: true };
@@ -653,6 +656,8 @@ async function make() {
     }
     // Wrapped season (mid-November to January): point AO3 readers who just converted a fic to FicWrapped. Not for the example story.
     { const n = new Date(), m = n.getMonth(); if (!st.sample && (m === 0 || m === 11 || (m === 10 && n.getDate() >= 15))) $("xsell").hidden = false; }
+    // One-tap interest poll (late November 2026): would people use a print-ready book PDF? Not for the example story, once per browser.
+    { let seen = null; try { seen = localStorage.getItem("poll-print"); } catch (e) {} if (!st.sample && !seen) $("poll").hidden = false; }
     if (TIP_URL) { $("tip").hidden = false; if (window.Found && Found.step) Found.step("wall", st.sample ? "sample" : "tip"); }
     $("msg").textContent = st.works.length > 1 && !st.merged ? `${st.works.length} EPUBs ready.` : "Your EPUB is ready.";
   } catch (e) { $("msg").textContent = "Something in this file couldn't be converted: " + (e && e.message || e); }
