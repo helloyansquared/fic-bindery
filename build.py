@@ -22,6 +22,7 @@ _MONTHS = "January|February|March|April|May|June|July|August|September|October|N
 def _fp(h):
     m = re.search(r"<main.*?</main>", h, re.S); t = m.group(0) if m else h
     t = re.sub(r"<time[^>]*>.*?</time>|\d{4}-\d{2}-\d{2}|\d{1,2} (?:" + _MONTHS + r") \d{4}|(?:" + _MONTHS + r") \d{1,2}, \d{4}", "", t, flags=re.S)
+    t = re.sub(r"<[^>]+>", " ", t)  # visible text only: markup/attribute changes (e.g. <details open>) are not content changes
     return re.sub(r"\s+", " ", re.sub(r"\?v=[\w.-]+", "", t))
 _LM_PUB = ROOT / 'public'
 _LM_OLD = {str(f.relative_to(_LM_PUB)).replace("\\", "/"): _fp(f.read_text(encoding="utf-8")) for f in _LM_PUB.rglob("index.html")}
