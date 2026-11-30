@@ -85,7 +85,7 @@ def build_page(src, path, kind):
     faces = ''.join(f'@font-face{{font-family:"{fam}";src:url(/fonts/{f}.woff2) format("woff2");font-weight:{w};font-display:swap}}\n'
                     for fam, f, w in FONTS)
     s = s.replace('<style>\n', '<style>\n' + faces, 1)
-    head = (f'<link rel="canonical" href="{url}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+    head = (f'<link rel="canonical" href="{url}">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">\n'
             f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{SITE}og.png">\n'
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
             '<meta property="og:site_name" content="FicToEpub">\n<meta name="twitter:card" content="summary_large_image">')
