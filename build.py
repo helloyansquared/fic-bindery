@@ -13,6 +13,25 @@ LAST_UPDATED = "2026-11-29"
 PUBLISHED = {"ao3-to-kindle/": "2026-11-25", "ao3-epub-download-not-working/": "2026-11-26"}
 SITE = sys.argv[1].rstrip('/') + '/'
 ROOT = pathlib.Path(__file__).parent
+# Sitemap <lastmod> per page. Bing distrusts sitemaps whose dates all move together, and Google only uses
+# lastmod that is "consistently and verifiably accurate". A page keeps its previous date unless its <main>
+# content changed; dates shown on the page (the site-wide "Last updated") and ?v= asset versions are left out
+# of the comparison, so bumping LAST_UPDATED alone changes no lastmod.
+import datetime as _dt
+_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+def _fp(h):
+    m = re.search(r"<main.*?</main>", h, re.S); t = m.group(0) if m else h
+    t = re.sub(r"<time[^>]*>.*?</time>|\d{4}-\d{2}-\d{2}|\d{1,2} (?:" + _MONTHS + r") \d{4}|(?:" + _MONTHS + r") \d{1,2}, \d{4}", "", t, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"\?v=[\w.-]+", "", t))
+_LM_PUB = ROOT / 'public'
+_LM_OLD = {str(f.relative_to(_LM_PUB)).replace("\\", "/"): _fp(f.read_text(encoding="utf-8")) for f in _LM_PUB.rglob("index.html")}
+_LM_PREV = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", (_LM_PUB / "sitemap.xml").read_text(encoding="utf-8"))) if (_LM_PUB / "sitemap.xml").exists() else {}
+def lastmod(url, base, fallback):
+    rel = url[len(base):] + "index.html"
+    f = _LM_PUB / rel
+    if rel in _LM_OLD and f.exists() and _LM_OLD[rel] == _fp(f.read_text(encoding="utf-8")):
+        return _LM_PREV.get(url, fallback)
+    return _dt.date.today().isoformat()
 REPO = "https://github.com/helloyansquared/fic-bindery"
 SAME_AS = [REPO, "https://www.tumblr.com/yesyanyan", "https://x.com/yesyanyan"]
 
@@ -103,7 +122,7 @@ BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBo
 (ROOT / 'public/robots.txt').write_text('# Search engines and AI answer engines are welcome to read and cite every page.\nUser-agent: *\nAllow: /\n\n'
     + ''.join(f'User-agent: {b}\n' for b in BOTS) + f'Allow: /\n\nSitemap: {SITE}sitemap.xml\n')
 (ROOT / 'public/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{u}</loc><lastmod>{LAST_UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    + ''.join(f'  <url><loc>{u}</loc><lastmod>{lastmod(u, SITE, LAST_UPDATED)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 QA_TXT = ''.join(f"### {q['name']}\n{q['acceptedAnswer']['text']}\n\n" for src, _, _ in PAGES for q in faq_items((ROOT / src).read_text())).strip()
 (ROOT / 'public/llms.txt').write_text(f"""# FicToEpub
 
