@@ -492,7 +492,7 @@ const CORE = (() => {
     return Array.from(wrap.childNodes).map(n => ser.serializeToString(n)).join("\n").replace(BADCH, "");
   }
 
-  const page = (title, lang, body, cls) => `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${lang}" lang="${lang}">\n<head><meta charset="UTF-8"/><title>${esc(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body${cls ? ` class="${cls}"` : ""}>\n${body}\n</body>\n</html>`;
+  const page = (title, lang, body, cls) => `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${esc(lang)}" lang="${esc(lang)}">\n<head><meta charset="UTF-8"/><title>${esc(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body${cls ? ` class="${cls}"` : ""}>\n${body}\n</body>\n</html>`;
 
   const CSS = `body{font-family:serif;line-height:1.5;margin:0 4%}h1,h2{text-align:center;line-height:1.2;margin:1.5em 0 .8em}h1{font-size:1.6em}h2{font-size:1.3em}p{margin:0 0 .8em}
 blockquote{margin:.6em 1.2em}.meta{font-size:.92em}.meta blockquote{font-style:normal}dl.tags dt{font-weight:bold;margin-top:.4em}dl.tags dd{margin:0 0 0 1em}
