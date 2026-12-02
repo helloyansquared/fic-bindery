@@ -10,7 +10,7 @@
 - Does not scrape or download anything from AO3
 - Works on phones, tablets and computers; no install
 - Kindle: send the EPUB with Amazon's Send to Kindle (web up to 200 MB, email up to 50 MB)
-- Context: since AO3's return from an outage on 15 November 2026, AO3 downloads are HTML-only; AO3's latest status update (19 November 2026) says downloads in formats other than HTML remain disabled (checked 2026-11-29)
+- Context: since AO3's return from an outage on 15 November 2026, AO3 downloads are HTML-only; AO3's latest status update (19 November 2026) says downloads in formats other than HTML remain disabled (checked 2026-12-02)
 - Source code: https://github.com/helloyansquared/fic-bindery
 - Not affiliated with AO3 or the Organization for Transformative Works
 
