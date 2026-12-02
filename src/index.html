@@ -136,6 +136,7 @@ footer{background:var(--cloth2);color:#cdd3f5;font-size:14px;padding:28px 0}foot
     <p class="msg" id="msg" role="status"></p>
     <div class="out" id="out"></div>
     <p class="xsell" id="xsell" hidden>Making your AO3 Wrapped this year? <a href="https://ficwrapped.yansquared.com/" target="_blank" rel="noopener">FicWrapped</a> builds it from your own AO3 History, free and with no password. Same maker.</p>
+    <p class="xsell" id="xsell2" hidden>Also from the same maker: <a href="https://bottobook.yansquared.com/" target="_blank" rel="noopener">BotToBook</a> turns a Character.AI chat export into a PDF or EPUB book.</p>
     <div class="tip" id="tip" hidden><p>Glad it worked! The converter is free and always will be, and tips are optional. If it saved your fics, you can leave one.</p><div class="tipbtns" id="tipbtns"></div><small class="tipnote">Tax included. You may be charged in your local currency.</small></div>
     <p class="poll" id="poll" hidden>Quick question: would you want a print-ready PDF of this fic, to print and bind as a real book? <span><button type="button" data-want="print-yes">Yes, I'd use that</button><button type="button" data-want="print-no">No thanks</button></span></p>
     <p class="note">EPUB 3 with an EPUB 2 table of contents, so older readers work too.</p>
@@ -486,6 +487,8 @@ async function make() {
     }
     // Wrapped season (mid-November to January): point AO3 readers who just converted a fic to FicWrapped. Not for the example story.
     { const n = new Date(), m = n.getMonth(); if (!st.sample && (m === 0 || m === 11 || (m === 10 && n.getDate() >= 15))) $("xsell").hidden = false; }
+    // Year-round: the other tool this audience might want. Not for the example story.
+    { if (!st.sample) $("xsell2").hidden = false; }
     // One-tap interest poll (late November 2026): would people use a print-ready book PDF? Not for the example story, once per browser.
     { let seen = null; try { seen = localStorage.getItem("poll-print"); } catch (e) {} if (!st.sample && !seen) $("poll").hidden = false; }
     if (TIP_URL) { $("tip").hidden = false; if (window.Found && Found.step) Found.step("wall", st.sample ? "sample" : "tip"); }
