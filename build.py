@@ -163,6 +163,6 @@ QA_TXT = ''.join(f"### {q['name']}\n{q['acceptedAnswer']['text']}\n\n" for src, 
 ## Also by the same maker
 
 - [FicWrapped](https://ficwrapped.yansquared.com/): AO3 Wrapped, your year in fic from your own AO3 History
-- [BotToBook](https://bottobook.yansquared.com/): Character.AI data export to PDF and EPUB books
+- [BotToBook](https://bottobook.yansquared.com/): turns a Character.AI chat export into a PDF or EPUB book
 """)
 print('built for', SITE, '->', ', '.join(urls))

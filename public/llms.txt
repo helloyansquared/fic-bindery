@@ -103,4 +103,4 @@ Downloading works for personal reading is an AO3 feature, and converting your ow
 ## Also by the same maker
 
 - [FicWrapped](https://ficwrapped.yansquared.com/): AO3 Wrapped, your year in fic from your own AO3 History
-- [BotToBook](https://bottobook.yansquared.com/): Character.AI data export to PDF and EPUB books
+- [BotToBook](https://bottobook.yansquared.com/): turns a Character.AI chat export into a PDF or EPUB book
