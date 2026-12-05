@@ -8,7 +8,7 @@ Structured data (JSON-LD) is generated here from each page's visible text, so th
 markup always matches what readers see. Edit LAST_UPDATED when content changes."""
 import sys, re, json, html, pathlib
 
-LAST_UPDATED = "2026-12-02"
+LAST_UPDATED = "2026-12-05"
 # First publish date of each guide (datePublished must not move when a page is edited).
 PUBLISHED = {"ao3-to-kindle/": "2026-11-25", "ao3-epub-download-not-working/": "2026-11-26"}
 SITE = sys.argv[1].rstrip('/') + '/'
@@ -137,7 +137,7 @@ QA_TXT = ''.join(f"### {q['name']}\n{q['acceptedAnswer']['text']}\n\n" for src, 
 - Does not scrape or download anything from AO3
 - Works on phones, tablets and computers; no install
 - Kindle: send the EPUB with Amazon's Send to Kindle (web up to 200 MB, email up to 50 MB)
-- Context: since AO3's return from an outage on 15 November 2026, AO3 downloads are HTML-only; AO3's latest status update (19 November 2026) says downloads in formats other than HTML remain disabled (checked {LAST_UPDATED})
+- Context: since AO3's return from an outage on 15 November 2026, AO3 downloads are HTML-only; AO3's latest status update (4 December 2026) says downloads in formats other than HTML remain disabled, with no timeline yet (checked {LAST_UPDATED})
 - Source code: {REPO}
 - Not affiliated with AO3 or the Organization for Transformative Works
 

@@ -10,7 +10,7 @@
 - Does not scrape or download anything from AO3
 - Works on phones, tablets and computers; no install
 - Kindle: send the EPUB with Amazon's Send to Kindle (web up to 200 MB, email up to 50 MB)
-- Context: since AO3's return from an outage on 15 November 2026, AO3 downloads are HTML-only; AO3's latest status update (19 November 2026) says downloads in formats other than HTML remain disabled (checked 2026-12-02)
+- Context: since AO3's return from an outage on 15 November 2026, AO3 downloads are HTML-only; AO3's latest status update (4 December 2026) says downloads in formats other than HTML remain disabled, with no timeline yet (checked 2026-12-05)
 - Source code: https://github.com/helloyansquared/fic-bindery
 - Not affiliated with AO3 or the Organization for Transformative Works
 
@@ -32,7 +32,7 @@
 ## Questions and answers
 
 ### Why is AO3 only letting me download HTML?
-Because AO3 has temporarily limited downloads to HTML while it restores features after its October–November 2026 outage. AO3 came back on November 15 after 17 days offline, and as of 29 November 2026 AO3's latest status update (19 November) still says downloads in formats other than HTML remain disabled. See what changed and the dated timeline. The HTML file is perfectly good input: this page turns it into the EPUB you'd normally get.
+Because AO3 has temporarily limited downloads to HTML while it restores features after its October–November 2026 outage. AO3 came back on November 15 after 17 days offline, and as of 5 December 2026 AO3's latest status update (4 December) still says downloads in formats other than HTML remain disabled. See what changed and the dated timeline. The HTML file is perfectly good input: this page turns it into the EPUB you'd normally get.
 
 ### How do I send an AO3 fic to my Kindle?
 Convert the AO3 HTML to EPUB here, then send the EPUB with Amazon's Send to Kindle: on the web at amazon.com/sendtokindle, from the Kindle app, or by email. Amazon converts it for your Kindle. See the step-by-step AO3 to Kindle guide.
@@ -44,7 +44,7 @@ No. The converter is plain JavaScript running on this page. Your HTML file is re
 Yes. FicToEpub works online in your browser but processes the file locally, so the HTML never leaves your device. Most other online converters upload your file to their server first.
 
 ### Can I read AO3 fics offline?
-Yes. Download the work from AO3 (as of 29 November 2026 AO3 only offers HTML) and the file opens offline in any browser. For a proper book with chapters, page turns and a saved reading position, convert it to EPUB here and open it in Apple Books, Google Play Books, Kobo or KOReader, or send it to your Kindle. Downloaded files don't update, so download again when the author posts new chapters.
+Yes. Download the work from AO3 (as of 5 December 2026 AO3 only offers HTML) and the file opens offline in any browser. For a proper book with chapters, page turns and a saved reading position, convert it to EPUB here and open it in Apple Books, Google Play Books, Kobo or KOReader, or send it to your Kindle. Downloaded files don't update, so download again when the author posts new chapters.
 
 ### Who is FicToEpub for, and when should I use something else?
 FicToEpub is for readers who downloaded an AO3 work as HTML and want an EPUB for an e-reader or reading app, especially on a phone or tablet where installing software isn't an option. Use Calibre instead if you already manage your library with it on a computer. Use a fic downloader if you want to fetch works by link, which FicToEpub never does. And once AO3 brings back its own EPUB and AZW3 downloads, those need no conversion at all.
@@ -83,7 +83,7 @@ Yes. Add every work's HTML file to FicToEpub in reading order, choose Merge into
 AO3 temporarily limited downloads to HTML while it restores features after its October–November 2026 outage. Once AO3 brings the other formats back you can download AZW3 or EPUB again; until then, convert the HTML.
 
 ### Why can I only download AO3 works as HTML?
-AO3 disabled the other download formats when it reopened on 15 November 2026 after a security incident, so it could come back sooner. As of 29 November 2026 only HTML downloads work, and AO3 hasn't announced when EPUB, PDF, MOBI and AZW3 return.
+AO3 disabled the other download formats when it reopened on 15 November 2026 after a security incident, so it could come back sooner. As of 5 December 2026 only HTML downloads work, and AO3 hasn't announced when EPUB, PDF, MOBI and AZW3 return.
 
 ### Is my AO3 account or the fic broken?
 No. The limit applies to everyone. The HTML download contains the full work, with chapters, tags, summary and notes, so nothing is lost.
@@ -92,7 +92,7 @@ No. The limit applies to everyone. The HTML download contains the full work, wit
 Those tools ask AO3 for its EPUB file, which AO3 isn't offering right now. Some can be switched to HTML; otherwise download the HTML from AO3 yourself and convert it.
 
 ### Can I download AO3 fics as a PDF?
-Not from AO3 as of 29 November 2026: its PDF download is switched off along with EPUB, MOBI and AZW3. FicToEpub makes EPUB files, not PDFs. If you need a PDF, download the HTML, open it in a browser on a computer and print it with Save as PDF as the printer.
+Not from AO3 as of 5 December 2026: its PDF download is switched off along with EPUB, MOBI and AZW3. FicToEpub makes EPUB files, not PDFs. If you need a PDF, download the HTML, open it in a browser on a computer and print it with Save as PDF as the printer.
 
 ### When will AO3 EPUB downloads come back?
 AO3 hasn't given a date. It called the disabled features temporary. This page is updated when AO3 announces a change.

@@ -4,7 +4,7 @@
 
 To convert an AO3 HTML download to EPUB, open the work on AO3, click **Entire Work**, then **Download → HTML**. Drop that file into [FicToEpub](https://fictoepub.yansquared.com/) and press **Make EPUB**. The EPUB is built in your browser with chapters, a table of contents and a cover. Nothing is uploaded, and you don't need an account or any software.
 
-Since AO3 came back from its outage on 15 November 2026, readers report that AO3 downloads are HTML-only (as of 25 November 2026). FicToEpub turns that HTML into the EPUB you'd normally get.
+Since AO3 came back from its outage on 15 November 2026, AO3 downloads are HTML-only (as of 5 December 2026; AO3's 4 December status update still gives no date for the other formats). FicToEpub turns that HTML into the EPUB you'd normally get.
 
 ## What it does
 
