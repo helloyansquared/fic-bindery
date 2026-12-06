@@ -393,7 +393,8 @@ blockquote{margin:.6em 1.2em}.meta{font-size:.92em}.meta blockquote{font-style:n
 
 const $ = id => document.getElementById(id);
 const TIP_URL = "https://checkout.dodopayments.com/buy/pdt_0NshyNUp6VOvbCDYHhw7Q"; // Dodo Payments pay-what-you-want checkout link (https://checkout.dodopayments.com/buy/pdt_...)
-const tipHref = a => TIP_URL + "?quantity=1" + (a ? "&paymentAmount=" + a : "");
+const tipHref = a => TIP_URL + "?quantity=1&singlePage=true" + (a ? "&paymentAmount=" + a : "");
+// singlePage: Dodo one-page checkout, Apple Pay / Google Pay at the top and only country + postcode (the default two-page checkout hides them behind a details form).
 if (TIP_URL) {
   $("tipbtns").innerHTML = [3, 5, 10].map(a => `<a href="${tipHref(a)}" target="_blank" rel="noopener" data-tip="${a}">$${a}</a>`).join("") + `<a href="${tipHref("")}" target="_blank" rel="noopener" data-tip="other">Other amount</a>`;
   $("tipbtns").addEventListener("click", e => { const a = e.target.closest("a[data-tip]"); if (a && window.Found && Found.step) Found.step("buy", a.dataset.tip); });
