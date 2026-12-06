@@ -8,7 +8,7 @@ Structured data (JSON-LD) is generated here from each page's visible text, so th
 markup always matches what readers see. Edit LAST_UPDATED when content changes."""
 import sys, re, json, html, pathlib
 
-LAST_UPDATED = "2026-12-05"
+LAST_UPDATED = "2026-12-06"
 # First publish date of each guide (datePublished must not move when a page is edited).
 PUBLISHED = {"ao3-to-kindle/": "2026-11-25", "ao3-epub-download-not-working/": "2026-11-26"}
 SITE = sys.argv[1].rstrip('/') + '/'
@@ -27,6 +27,12 @@ def _fp(h):
 _LM_PUB = ROOT / 'public'
 _LM_OLD = {str(f.relative_to(_LM_PUB)).replace("\\", "/"): _fp(f.read_text(encoding="utf-8")) for f in _LM_PUB.rglob("index.html")}
 _LM_PREV = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", (_LM_PUB / "sitemap.xml").read_text(encoding="utf-8"))) if (_LM_PUB / "sitemap.xml").exists() else {}
+def content_date(url, base, new_html, fallback):
+    # Date for JSON-LD dateModified: same rule as the sitemap, so it only moves when the visible <main> text changes.
+    rel = url[len(base):] + "index.html"
+    if rel in _LM_OLD and _LM_OLD[rel] == _fp(new_html):
+        return _LM_PREV.get(url, fallback)
+    return _dt.date.today().isoformat()
 def lastmod(url, base, fallback):
     rel = url[len(base):] + "index.html"
     f = _LM_PUB / rel
@@ -61,7 +67,7 @@ def meta(s, name):
     m = re.search(r'<meta name="%s" content="([^"]*)"' % name, s)
     return html.unescape(m.group(1)) if m else ""
 
-def jsonld(s, url, kind):
+def jsonld(s, url, kind, modified=LAST_UPDATED):
     title = text(re.search(r'<title>(.*?)</title>', s, re.S).group(1))
     desc = meta(s, "description")
     org = {"@type": "Organization", "@id": SITE + "#org", "name": "FicToEpub", "url": SITE,
@@ -80,11 +86,11 @@ def jsonld(s, url, kind):
                                       "Reads AO3 chapter titles, tags, summary, notes and end notes",
                                       "Generates a cover from the title and author",
                                       "Merges several works or a series into one EPUB"],
-                      "dateModified": LAST_UPDATED, "publisher": {"@id": SITE + "#org"}, "isPartOf": {"@id": SITE + "#website"}})
+                      "dateModified": modified, "publisher": {"@id": SITE + "#org"}, "isPartOf": {"@id": SITE + "#website"}})
     else:
         h1 = text(re.search(r'<h1>(.*?)</h1>', s, re.S).group(1))
         graph.append({"@type": "Article", "@id": url + "#article", "headline": h1, "description": desc, "url": url,
-                      "dateModified": LAST_UPDATED, "datePublished": PUBLISHED.get(url[len(SITE):], LAST_UPDATED), "inLanguage": "en",
+                      "dateModified": modified, "datePublished": PUBLISHED.get(url[len(SITE):], LAST_UPDATED), "inLanguage": "en",
                       "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
                       "isPartOf": {"@id": SITE + "#website"}, "image": SITE + "og.png"})
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -110,7 +116,7 @@ def build_page(src, path, kind):
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
             '<meta property="og:site_name" content="FicToEpub">\n<meta name="twitter:card" content="summary_large_image">')
     assert '<!--SEO-HEAD-->' in s and '<!--JSONLD-->' in s, src
-    s = s.replace('<!--SEO-HEAD-->', head).replace('<!--JSONLD-->', jsonld(s, url, kind))
+    s = s.replace('<!--SEO-HEAD-->', head).replace('<!--JSONLD-->', jsonld(s, url, kind, content_date(url, SITE, s, LAST_UPDATED)))
     out = ROOT / 'public' / path / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(s)
