@@ -65,7 +65,7 @@
     "Generates a cover from the title and author",
     "Merges several works or a series into one EPUB"
    ],
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-08",
    "publisher": {
     "@id": "https://fictoepub.yansquared.com/#org"
    },
@@ -241,6 +241,11 @@ input[type=text],select{font:inherit;font-size:16px;min-height:44px;padding:8px 
 .tipbtns a{min-height:40px;min-width:64px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
 .tipnote{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
 .xsell{width:100%;margin:10px 0 0;font-size:14px;text-align:center}.xsell a{color:var(--pinkink)}
+.more{margin:22px 0 0}.more>p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.more a{display:block;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:14px}
+.more a b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;color:var(--pinkink);margin-bottom:2px}
+.more a:hover,.more a:focus-visible{border-color:var(--pink);outline:none}
 .poll{width:100%;margin:10px 0 0;font-size:14px;text-align:center}.poll button{margin:4px 3px 0;border:1.5px solid currentColor;background:none;color:inherit;border-radius:99px;padding:3px 11px;cursor:pointer;font:inherit}
 .tipbtns a:hover,.tipbtns a:focus-visible{border-color:var(--pink);color:var(--pinkink);outline:none}
 .msg{font-size:14px;color:var(--pinkink);margin:0;min-height:1em}
@@ -261,7 +266,7 @@ h2{font-size:clamp(28px,3.4vw,38px)}
 .faq p{margin:4px 0 14px;color:var(--soft)}
 .alt{background:var(--paper)}
 footer{background:var(--cloth2);color:#cdd3f5;font-size:14px;padding:28px 0}footer a{color:#fff}
-@media(max-width:860px){.bench{grid-template-columns:minmax(0,1fr)}.book{border-left:0;border-top:1px solid var(--line)}.cover{width:min(200px,60%)}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.more ul{grid-template-columns:minmax(0,1fr)}.bench{grid-template-columns:minmax(0,1fr)}.book{border-left:0;border-top:1px solid var(--line)}.cover{width:min(200px,60%)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.pages,.book{padding:16px}.top{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -313,6 +318,10 @@ footer{background:var(--cloth2);color:#cdd3f5;font-size:14px;padding:28px 0}foot
   </div>
 </section>
 <!-- AD SLOT: below tool (keep it out of the bench) -->
+<aside class="more" aria-label="More from the same maker">
+  <p>Also from the same maker, for the holidays:</p>
+  <ul><li><a href="https://yearbingo.yansquared.com/" target="_blank" rel="noopener"><b>Year Bingo</b>Make a 2027 goals bingo card for your lock screen, then tick squares off all year.</a></li><li><a href="https://leftright.yansquared.com/" target="_blank" rel="noopener"><b>Left Right Story</b>Left Right Christmas game stories with your family's names, to read aloud or print.</a></li><li><a href="https://velvetnote.yansquared.com/" target="_blank" rel="noopener"><b>VelvetNote</b>Write a letter, seal it with wax and send a link they open on their phone.</a></li></ul>
+</aside>
 
 <section class="band" id="how-to">
   <h2>How do I convert AO3 HTML to EPUB?</h2>
